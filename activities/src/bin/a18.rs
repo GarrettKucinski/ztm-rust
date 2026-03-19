@@ -16,6 +16,37 @@
 //   * For the Ok variant, print any message you want
 //   * For the Err variant, print out the error message
 
-fn main() {}
+#[derive(Debug)]
+struct Adult {
+    name: String,
+    age: i32,
+}
 
+impl Adult {
+    fn new(name: &str, age: i32) -> Result<Self, &str> {
+        match age {
+            21.. => Ok(Self {
+                name: name.to_string(),
+                age,
+            }),
+            _ => Err("Person is underage, adulthood not reached"),
+        }
+    }
+}
 
+fn print_adult(person: Result<Adult, &str>) {
+    match person {
+        Ok(adult) => println!(
+            "{} is {} years old, they are an adult",
+            adult.name, adult.age
+        ),
+        Err(e) => println!("{e}"),
+    }
+}
+
+fn main() {
+    let dad = Adult::new("Garrett", 43);
+    let daughter = Adult::new("Emilia", 9);
+    print_adult(dad);
+    print_adult(daughter);
+}

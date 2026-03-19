@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cp -r ~/.config/nvim ~/dev/dotfiles/nvim/config)",
+      "Read(//Users/garrettkucinski/.config/ghostty/**)"
+    ]
+  }
+}

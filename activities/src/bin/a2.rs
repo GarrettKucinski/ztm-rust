@@ -8,6 +8,15 @@
 // * Use a function to display the result
 // * Use the "{:?}" token in the println macro to display the result
 
-fn main() {}
+fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
 
+fn display_result(s: i32) {
+    println!("{:?}", s);
+}
 
+fn main() {
+    let result = add(8, 9);
+    display_result(result);
+}

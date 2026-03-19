@@ -96,7 +96,17 @@ fn authorize(
     employee_name: &str,
     location: ProtectedLocation,
 ) -> Result<AuthorizationStatus, String> {
-    // put your code here
+    let db = Database::connect()?;
+    let employee = db.find_employee(employee_name)?;
+    let keycard = db.get_keycard(&employee)?;
+
+    let auth_status = if location.required_access_level() >= keycard.access_level {
+        AuthorizationStatus::Allow
+    } else {
+        AuthorizationStatus::Deny
+    };
+
+    Ok(auth_status)
 }
 
 fn main() {
@@ -114,5 +124,3 @@ fn main() {
     println!("{brody_authorized:?}");
     println!("{catherine_authorized:?}");
 }
-
-

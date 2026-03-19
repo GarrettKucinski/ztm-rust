@@ -9,6 +9,39 @@
 // * Use a function to print out the drink flavor and ounces
 // * Use a match expression to print the drink flavor
 
-fn main() {}
+enum DrinkFlavor {
+    Cherry,
+    Grape,
+    Orange,
+    Apple,
+}
 
+struct DrinkInfo {
+    flavor: DrinkFlavor,
+    fluid_ounce: f32,
+}
 
+impl DrinkInfo {
+    fn new(flavor: DrinkFlavor, fluid_ounce: f32) -> Self {
+        DrinkInfo {
+            flavor,
+            fluid_ounce,
+        }
+    }
+
+    fn display(&self) {
+        let flavor = match self.flavor {
+            DrinkFlavor::Apple => "Apple",
+            DrinkFlavor::Cherry => "Cherry",
+            DrinkFlavor::Grape => "Grape",
+            DrinkFlavor::Orange => "Orange",
+        };
+
+        println!("{} ounces of {} juice!", self.fluid_ounce, flavor);
+    }
+}
+
+fn main() {
+    let drink_info = DrinkInfo::new(DrinkFlavor::Orange, 4.0);
+    drink_info.display();
+}

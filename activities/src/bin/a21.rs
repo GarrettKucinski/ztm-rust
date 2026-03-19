@@ -25,6 +25,27 @@ fn find_user(name: &str) -> Option<i32> {
     }
 }
 
-fn main() {}
+fn print_user(user: Option<User>) {
+    match user {
+        Some(found_user) => println!("{:?}", found_user),
+        None => println!("user not found"),
+    }
+}
 
+fn main() {
+    let user1 = "Garrett";
+    let user2 = "Sam";
 
+    let found_user = find_user(user1).map(|user_id| User {
+        name: user1.to_owned(),
+        user_id,
+    });
+
+    let found_user2 = find_user(user2).map(|user_id| User {
+        name: user2.to_owned(),
+        user_id,
+    });
+
+    print_user(found_user);
+    print_user(found_user2);
+}

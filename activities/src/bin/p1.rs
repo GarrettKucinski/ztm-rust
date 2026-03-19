@@ -29,6 +29,47 @@
 // * A vector is the easiest way to store the bills at stage 1, but a
 //   hashmap will be easier to work with at stages 2 and 3.
 
-fn main() {}
+use std::{collections::HashMap, io};
 
+#[derive(PartialEq, Eq, Hash, Debug)]
+enum Command {
+    Add,
+    View,
+}
 
+fn get_command(input: &str) -> Option<Command> {
+    match input {
+        "add" => Some(Command::Add),
+        "view" => Some(Command::View),
+        _ => None,
+    }
+}
+
+fn execute_command(cmd: Command) {
+    match cmd {
+        Command::Add => println!("Adding bill data"),
+        Command::View => println!("Viewing bill data"),
+    }
+}
+
+fn main() {
+    // let mut commands: HashMap<Command, fn()> = HashMap::new();
+
+    loop {
+        println!("Please make a selection");
+
+        let mut buffer = String::new();
+
+        let Ok(_) = io::stdin().read_line(&mut buffer) else {
+            println!("invalid input");
+            continue;
+        };
+
+        let Some(cmd) = get_command(&buffer.trim().to_lowercase()) else {
+            println!("error executing command");
+            continue;
+        };
+
+        execute_command(cmd);
+    }
+}

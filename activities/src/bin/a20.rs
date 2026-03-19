@@ -23,6 +23,51 @@
 // * The program should be case-insensitive (the user should be able to type
 //   Reboot, reboot, REBOOT, etc.)
 
-fn main() {}
+use std::io;
 
+enum PowerStatus {
+    Off,
+    Sleep,
+    Reboot,
+    Shutdown,
+    Hibernate,
+}
 
+impl PowerStatus {
+    fn new(state: &str) -> Option<PowerStatus> {
+        let state = match state.trim().to_lowercase().as_str() {
+            "off" => Some(PowerStatus::Off),
+            "sleep" => Some(PowerStatus::Sleep),
+            "reboot" => Some(PowerStatus::Reboot),
+            "shutdown" => Some(PowerStatus::Shutdown),
+            "hibernate" => Some(PowerStatus::Hibernate),
+            _ => None,
+        };
+
+        state
+    }
+}
+
+fn output_power_status(status: PowerStatus) {
+    match status {
+        PowerStatus::Off => println!("power is off"),
+        PowerStatus::Sleep => println!("going to sleep"),
+        PowerStatus::Reboot => println!("rebootting..."),
+        PowerStatus::Shutdown => println!("shuttting down..."),
+        PowerStatus::Hibernate => println!("activating hibernation mode..."),
+    }
+}
+
+fn main() {
+    let mut buffer = String::new();
+    let user_input_status = io::stdin().read_line(&mut buffer);
+
+    if user_input_status.is_ok() {
+        match PowerStatus::new(buffer.trim()) {
+            Some(status) => output_power_status(status),
+            None => println!("invalid power state"),
+        }
+    } else {
+        println!("failed to read input, try again");
+    }
+}

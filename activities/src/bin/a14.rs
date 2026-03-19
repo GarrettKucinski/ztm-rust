@@ -10,7 +10,38 @@
 // * Iterate through the vector using a for..in loop
 // * Use an if expression to determine which person's info should be printed
 // * The name and colors should be printed using a function
+//
 
-fn main() {}
+struct Person {
+    name: String,
+    age: i32,
+    favorite_color: String,
+}
 
+impl Person {
+    fn new(name: &str, age: i32, favorite_color: &str) -> Self {
+        Self {
+            name: name.to_owned(),
+            age,
+            favorite_color: favorite_color.to_owned(),
+        }
+    }
+}
 
+fn main() {
+    let people = vec![
+        Person::new("Garrett", 43, "Red"),
+        Person::new("Jamie", 44, "Teal"),
+        Person::new("Emilia", 9, "Blue"),
+        Person::new("Jackson", 6, "Red"),
+    ];
+
+    for person in &people {
+        if person.age <= 10 {
+            println!(
+                "name: {}, age: {}, favorite color: {}",
+                person.name, person.age, person.favorite_color
+            );
+        }
+    }
+}

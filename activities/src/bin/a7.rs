@@ -10,6 +10,24 @@
 // * Use a match expression to determine which color
 //   name to print
 
-fn main() {}
+enum ColorName {
+    Red,
+    Green,
+    Blue,
+    Violet,
+    Turqoise,
+}
 
+fn print_color(color: ColorName) {
+    match color {
+        ColorName::Red => println!("Red"),
+        ColorName::Green => println!("Green"),
+        ColorName::Violet => println!("Violet"),
+        ColorName::Blue => println!("Blue"),
+        ColorName::Turqoise => println!("Turqoise"),
+    }
+}
 
+fn main() {
+    print_color(ColorName::Turqoise);
+}

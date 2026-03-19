@@ -12,6 +12,8 @@
 //   to uppercase and lowercase
 //   * Try searching for: to_uppercase, to_lowercase
 
-fn main() {}
-
-
+fn main() {
+    let haxor = String::from("L334c0D3");
+    println!("{}", haxor.to_uppercase());
+    println!("{}", haxor.to_lowercase());
+}
